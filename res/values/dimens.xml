@@ -5,8 +5,13 @@
     <dimen name="welcome_content_container_padding_bottom">0dp</dimen>
     <dimen name="welcome_content_container_padding_end">24dp</dimen>
     <dimen name="welcome_content_container_padding_start">40dp</dimen>
-    <dimen name="welcome_content_actions_text_size">18sp</dimen>
+    <dimen name="welcome_content_actions_text_size">16sp</dimen>
     <dimen name="sud_progress_bar_margin_top">
         @dimen/sud_progress_bar_margin_top_material_you
     </dimen>
+
+    <dimen name="graphium_screen_horizontal_padding">24dp</dimen>
+    <dimen name="graphium_card_corner_radius">24dp</dimen>
+    <dimen name="graphium_card_inner_corner_radius">6dp</dimen>
+    <dimen name="graphium_illustration_corner_radius">28dp</dimen>
 </resources>

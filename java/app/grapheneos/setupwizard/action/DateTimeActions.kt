@@ -3,7 +3,6 @@ package app.grapheneos.setupwizard.action
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AlarmManager
-import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.BroadcastReceiver
@@ -22,8 +21,10 @@ import android.widget.TextView
 import app.grapheneos.setupwizard.R
 import app.grapheneos.setupwizard.appContext
 import app.grapheneos.setupwizard.data.DateTimeData
+import app.grapheneos.setupwizard.utils.hapticClick
+import app.grapheneos.setupwizard.utils.hapticConfirm
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.Calendar
-import com.google.android.setupdesign.R as SudR
 
 object DateTimeActions {
     private const val TAG = "DateTimeActions"
@@ -43,13 +44,17 @@ object DateTimeActions {
 
     fun showTimeZonePicker(context: Activity) {
         val zones = ZoneGetter.getZonesList()
-        AlertDialog.Builder(context)
+        MaterialAlertDialogBuilder(context, R.style.Theme_Graphium_MaterialAlertDialog)
             .setTitle(R.string.select_time_zone)
             .setAdapter(ZoneGetter.getAdapter(context, zones)) { _, which ->
+                context.window.decorView.hapticConfirm()
                 Log.d(TAG, "showTimeZonePicker: ${zones[which]}")
                 setTimeZone(zones[which].id)
             }
-            .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+            .setNegativeButton(R.string.cancel) { dialog, _ ->
+                context.window.decorView.hapticClick()
+                dialog.dismiss()
+            }
             .create().show()
     }
 
@@ -57,7 +62,11 @@ object DateTimeActions {
         val cal = Calendar.getInstance()
         DatePickerDialog(
             context,
-            { _, year, month, dayOfMonth -> setDate(year, month, dayOfMonth) },
+            R.style.Theme_Graphium_DatePickerDialog,
+            { _, year, month, dayOfMonth ->
+                context.window.decorView.hapticConfirm()
+                setDate(year, month, dayOfMonth)
+            },
             cal.get(Calendar.YEAR),
             cal.get(Calendar.MONTH),
             cal.get(Calendar.DAY_OF_MONTH)
@@ -68,7 +77,11 @@ object DateTimeActions {
         val cal = Calendar.getInstance()
         TimePickerDialog(
             context,
-            { _, hourOfDay, min -> setTime(hourOfDay, min) },
+            R.style.Theme_Graphium_TimePickerDialog,
+            { _, hourOfDay, min ->
+                context.window.decorView.hapticConfirm()
+                setTime(hourOfDay, min)
+            },
             cal.get(Calendar.HOUR_OF_DAY),
             cal.get(Calendar.MINUTE),
             DateFormat.is24HourFormat(appContext)
@@ -182,7 +195,7 @@ object DateTimeActions {
         fun getAdapter(context: Activity, zones: List<ZoneInfo>): ArrayAdapter<ZoneInfo> {
             return object : ArrayAdapter<ZoneInfo>(
                 context,
-                android.R.layout.simple_list_item_2,
+                R.layout.item_picker_two_line,
                 android.R.id.text1,
                 zones
             ) {
@@ -190,10 +203,6 @@ object DateTimeActions {
                     val view = super.getView(position, convertView, parent)
                     val title = view.requireViewById<TextView>(android.R.id.text1)
                     val desc = view.requireViewById<TextView>(android.R.id.text2)
-                    if (desc.tag == null) {
-                        desc.setTextAppearance(SudR.style.TextAppearance_SudMaterialYouItemSummary)
-                        desc.tag = Any()
-                    }
                     title.text = zones[position].displayName
                     desc.text = zones[position].standardName
                     return view

@@ -25,6 +25,7 @@ object FinishActions {
         // mark completion
         if (SetupWizard.isPrimaryUser) {
             // not needed in case of secondary user
+            BundledAppsHelper.copyToDownloadsAsync()
             Settings.Global.putInt(
                 context.contentResolver,
                 Settings.Global.DEVICE_PROVISIONED, 1

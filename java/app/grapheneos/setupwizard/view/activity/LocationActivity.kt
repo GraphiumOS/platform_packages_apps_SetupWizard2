@@ -5,6 +5,8 @@ import app.grapheneos.setupwizard.R
 import app.grapheneos.setupwizard.action.LocationActions
 import app.grapheneos.setupwizard.action.SetupWizard
 import app.grapheneos.setupwizard.data.LocationData
+import app.grapheneos.setupwizard.utils.hapticConfirm
+import app.grapheneos.setupwizard.utils.hapticToggle
 import com.google.android.setupdesign.GlifRecyclerLayout
 import com.google.android.setupdesign.items.ItemGroup
 import com.google.android.setupdesign.items.RecyclerItemAdapter
@@ -87,6 +89,7 @@ class LocationActivity : SetupWizardActivity(
                 wifiScanningAlwaysAvailableEnabled.isEnabled = areDependentsEnabled
             }
             LocationActions.setLocationEnabled(isChecked)
+            window.decorView.hapticToggle(isChecked)
         }
 
         // Network location, Wi-Fi scanning, and Geocoder are global settings.
@@ -94,22 +97,28 @@ class LocationActivity : SetupWizardActivity(
             networkLocationEnabled.run {
                 setOnCheckedChangeListener { _, isChecked ->
                     LocationActions.setNetworkLocationEnabled(isChecked)
+                    window.decorView.hapticToggle(isChecked)
                 }
             }
 
             wifiScanningAlwaysAvailableEnabled.run {
                 setOnCheckedChangeListener { _, isChecked ->
                     LocationActions.setWifiScanningAlwaysAvailableEnabled(isChecked)
+                    window.decorView.hapticToggle(isChecked)
                 }
             }
 
             geocoderEnabled.run {
                 setOnCheckedChangeListener { _, isChecked ->
                     LocationActions.setGeocoderEnabled(isChecked)
+                    window.decorView.hapticToggle(isChecked)
                 }
             }
         }
 
-        primaryButton.setOnClickListener { SetupWizard.next(this) }
+        primaryButton.setOnClickListener {
+            it.hapticConfirm()
+            SetupWizard.next(this)
+        }
     }
 }

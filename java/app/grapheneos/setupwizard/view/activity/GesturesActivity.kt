@@ -6,6 +6,8 @@ import android.view.View
 import app.grapheneos.setupwizard.R
 import app.grapheneos.setupwizard.action.GesturesActions
 import app.grapheneos.setupwizard.action.SetupWizard
+import app.grapheneos.setupwizard.utils.hapticClick
+import app.grapheneos.setupwizard.utils.hapticConfirm
 
 class GesturesActivity : SetupWizardActivity(
     R.layout.activity_gestures,
@@ -22,8 +24,14 @@ class GesturesActivity : SetupWizardActivity(
     }
 
     override fun setupActions() {
-        secondaryButton.setOnClickListener { SetupWizard.next(this) }
-        primaryButton.setOnClickListener { GesturesActions.launchTutorial(this) }
+        secondaryButton.setOnClickListener {
+            it.hapticClick()
+            SetupWizard.next(this)
+        }
+        primaryButton.setOnClickListener {
+            it.hapticConfirm()
+            GesturesActions.launchTutorial(this)
+        }
     }
 
     override fun onActivityResult(resultCode: Int, data: Intent?) {

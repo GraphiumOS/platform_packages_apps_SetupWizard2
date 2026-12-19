@@ -1,7 +1,122 @@
 <resources xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.SetupWizard" parent="SudThemeGlifV4.DayNight">
-        <item name="sudUseBottomProgressBar">true</item>
+    <!-- GraphiumOS Expressive Setup Wizard Theme following default wallpaper palette -->
+    <style name="Theme.SetupWizard" parent="SudThemeGlifExpressive.DayNight">
+        <!-- Core Material 3 & Window surfaces -->
+        <item name="android:windowBackground">@color/graphium_background</item>
+        <item name="android:colorBackground">@color/graphium_background</item>
+        <item name="colorSurface">@color/graphium_surface</item>
+        <item name="colorSurfaceBright">@color/graphium_surface_bright</item>
+        <item name="colorSurfaceContainer">@color/graphium_surface_container</item>
+        <item name="colorSurfaceContainerLow">@color/graphium_surface_container_low</item>
+        <item name="colorSurfaceContainerHigh">@color/graphium_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/graphium_surface_container_highest</item>
+
+        <!-- Primary & Secondary Accents -->
+        <item name="colorPrimary">@color/graphium_primary</item>
+        <item name="colorOnPrimary">@color/graphium_on_primary</item>
+        <item name="colorPrimaryContainer">@color/graphium_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/graphium_on_primary_container</item>
+        <item name="colorSecondary">@color/graphium_secondary</item>
+        <item name="colorOnSecondary">@color/graphium_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/graphium_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/graphium_on_secondary_container</item>
+        <item name="colorAccent">@color/graphium_primary</item>
+        <item name="colorControlActivated">@color/graphium_primary</item>
+        <item name="colorControlNormal">@color/graphium_text_secondary</item>
+        <item name="colorControlHighlight">@color/graphium_backdrop_fill_soft</item>
+        <item name="colorSwitchThumbNormal">@color/graphium_text_secondary</item>
+        <item name="android:colorEdgeEffect">@color/graphium_primary</item>
+
+        <!-- Text & Outlines -->
+        <item name="android:textColorPrimary">@color/graphium_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_text_secondary</item>
+        <item name="colorOnSurface">@color/graphium_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/graphium_text_secondary</item>
+        <item name="colorOutline">@color/graphium_outline</item>
+        <item name="colorOutlineVariant">@color/graphium_outline_variant</item>
+
+        <!-- Dialogs, Pickers & Popups -->
+        <item name="materialAlertDialogTheme">@style/Theme.Graphium.MaterialAlertDialog</item>
+        <item name="alertDialogTheme">@style/Theme.Graphium.MaterialAlertDialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Graphium.MaterialAlertDialog</item>
+        <item name="android:datePickerDialogTheme">@style/Theme.Graphium.DatePickerDialog</item>
+        <item name="android:timePickerDialogTheme">@style/Theme.Graphium.TimePickerDialog</item>
+        <item name="android:popupMenuStyle">@style/Theme.Graphium.PopupMenu</item>
+        <item name="popupMenuStyle">@style/Theme.Graphium.PopupMenu</item>
+
+        <!-- SetupDesign Expressive overrides -->
+        <item name="sudUseBottomProgressBar">false</item>
+        <item name="sudShowFloatingBackButton">false</item>
+        <item name="sucGlifHeaderMarginTop">48dp</item>
+        <item name="sucGlifIconMarginTop">40dp</item>
+        <item name="sudGlifIconSize">36dp</item>
+        <item name="sudColorPrimary">@color/graphium_primary</item>
+        <item name="sudFooterBackgroundColor">@color/graphium_background</item>
+        <item name="sucFooterBarPrimaryFooterBackground">@color/graphium_primary</item>
+        <item name="sucFooterBarPrimaryFooterButtonEnabledTextColor">@color/graphium_on_primary</item>
+        <item name="sucFooterBarSecondaryFooterButtonEnabledTextColor">@color/graphium_primary</item>
+        <item name="sudItemBackgroundColor">@color/graphium_surface_container_high</item>
+        <item name="sudNonActionableItemBackgroundColor">@color/graphium_surface_container</item>
+        <item name="sudItemIconDefaultTint">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Themed Material 3 AlertDialog & Picker Dialogs -->
+    <style name="Theme.Graphium.MaterialAlertDialog" parent="SudGlifExpressiveDialogTheme">
+        <item name="android:windowBackground">@drawable/bg_dialog_surface</item>
+        <item name="colorSurface">@color/graphium_surface_container_high</item>
+        <item name="colorSurfaceContainerHigh">@color/graphium_surface_container_high</item>
+        <item name="colorPrimary">@color/graphium_primary</item>
+        <item name="colorOnPrimary">@color/graphium_on_primary</item>
+        <item name="colorOnSurface">@color/graphium_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/graphium_text_secondary</item>
+        <item name="android:textColorPrimary">@color/graphium_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_text_secondary</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Theme.Graphium.DialogButton</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Theme.Graphium.DialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/Theme.Graphium.DialogButton</item>
+    </style>
+
+    <style name="Theme.Graphium.DialogButton" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/graphium_primary</item>
+    </style>
+
+    <style name="Theme.Graphium.DatePickerDialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="android:windowBackground">@drawable/bg_dialog_surface</item>
+        <item name="colorPrimary">@color/graphium_primary</item>
+        <item name="colorOnPrimary">@color/graphium_on_primary</item>
+        <item name="colorAccent">@color/graphium_primary</item>
+        <item name="colorControlActivated">@color/graphium_primary</item>
+        <item name="colorSurface">@color/graphium_surface_container_high</item>
+        <item name="android:colorBackground">@color/graphium_surface_container_high</item>
+        <item name="android:textColorPrimary">@color/graphium_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_text_secondary</item>
+        <item name="android:headerBackground">@color/graphium_primary_container</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/Theme.Graphium.DialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/Theme.Graphium.DialogButton</item>
+    </style>
+
+    <style name="Theme.Graphium.TimePickerDialog" parent="Theme.Material3.DayNight.Dialog">
+        <item name="android:windowBackground">@drawable/bg_dialog_surface</item>
+        <item name="colorPrimary">@color/graphium_primary</item>
+        <item name="colorOnPrimary">@color/graphium_on_primary</item>
+        <item name="colorAccent">@color/graphium_primary</item>
+        <item name="colorControlActivated">@color/graphium_primary</item>
+        <item name="colorSurface">@color/graphium_surface_container_high</item>
+        <item name="android:colorBackground">@color/graphium_surface_container_high</item>
+        <item name="android:textColorPrimary">@color/graphium_text_primary</item>
+        <item name="android:textColorSecondary">@color/graphium_text_secondary</item>
+        <item name="android:headerBackground">@color/graphium_primary_container</item>
+        <item name="android:numbersTextColor">@color/graphium_text_primary</item>
+        <item name="android:numbersSelectorColor">@color/graphium_primary</item>
+        <item name="android:numbersBackgroundColor">@color/graphium_surface_container</item>
+        <item name="android:buttonBarPositiveButtonStyle">@style/Theme.Graphium.DialogButton</item>
+        <item name="android:buttonBarNegativeButtonStyle">@style/Theme.Graphium.DialogButton</item>
+    </style>
+
+    <style name="Theme.Graphium.PopupMenu" parent="Widget.Material3.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_dialog_surface</item>
     </style>
 
     <style name="SudContentIllustrationExtended" parent="SudContentIllustration">
@@ -9,12 +124,20 @@
         <item name="android:maxHeight">@dimen/sud_content_illustration_max_height</item>
         <item name="android:minWidth">@dimen/sud_content_illustration_min_width</item>
         <item name="android:minHeight">@dimen/sud_content_illustration_min_height</item>
-        <item name="android:layout_marginBottom">50dp</item>
+        <item name="android:layout_marginBottom">32dp</item>
     </style>
 
     <style name="SudCheckBox.Multiline.Primary" parent="SudCheckBox.Multiline">
-        <item name="android:buttonTint">?android:attr/textColorPrimary</item>
-        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:buttonTint">@color/graphium_primary</item>
+        <item name="android:textColor">@color/graphium_text_primary</item>
         <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <style name="GraphiumIconCircleButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">@drawable/bg_tonal_circle_button</item>
+        <item name="android:scaleType">centerInside</item>
+        <item name="android:tint">@color/graphium_on_primary_container</item>
     </style>
 </resources>

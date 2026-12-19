@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="260dp"
+    android:height="180dp"
+    android:viewportWidth="260"
+    android:viewportHeight="180">
+    <!-- Pixel Setup "Copy apps & data" inspired scattered icons in Graphium steel-blue & accent tones -->
+    <!-- Calendar (top-left) -->
+    <path
+        android:fillColor="#95B3CA"
+        android:pathData="M56,34h12v12H56z M58,31h2v3h-2z M64,31h2v3h-2z M58,38h8v6h-8z" />
+    <!-- Search magnifying glass (top-center) -->
+    <path
+        android:fillColor="#7DB2D9"
+        android:pathData="M112,48a10,10 0 1,1 0,-20a10,10 0 1,1 0,20zm0,-17a7,7 0 1,0 0,14a7,7 0 1,0 0,-14zm7.5,13.5l6.5,6.5l-2,2l-6.5,-6.5z" />
+    <!-- Video clapperboard (top-right) -->
+    <path
+        android:fillColor="#5B95C4"
+        android:pathData="M188,46h20v16h-20z M190,48l3,4h-3z M196,48l3,4h-3z M202,48l3,4h-3z" />
+    <!-- Mail envelope (mid-left) -->
+    <path
+        android:fillColor="#4E6B84"
+        android:pathData="M70,74h22a2,2 0 0,1 2,2v14a2,2 0 0,1 -2,2H70a2,2 0 0,1 -2,-2V76a2,2 0 0,1 2,-2zm11,9l11,-7H70z" />
+    <!-- Play triangle (left) -->
+    <path
+        android:fillColor="#6FA88A"
+        android:pathData="M42,96l10,6l-10,6z" />
+    <!-- Gallery / Photo frame (center-right) -->
+    <path
+        android:fillColor="#6FA88A"
+        android:pathData="M140,68h28a3,3 0 0,1 3,3v22a3,3 0 0,1 -3,3h-28a3,3 0 0,1 -3,-3V71a3,3 0 0,1 3,-3zm0,3v22h28V71zm4,18l6,-8l4,5l5,-7l7,12z" />
+    <!-- Settings gear (center) -->
+    <path
+        android:fillColor="#7DB2D9"
+        android:pathData="M104,104a8,8 0 1,1 0,-16a8,8 0 1,1 0,16zm0,-12a4,4 0 1,0 0,8a4,4 0 1,0 0,-8z" />
+    <!-- Folder (bottom-center) -->
+    <path
+        android:fillColor="#C4B06A"
+        android:pathData="M110,126h10l2,3h12a2,2 0 0,1 2,2v12a2,2 0 0,1 -2,2h-24a2,2 0 0,1 -2,-2v-15a2,2 0 0,1 2,-2z" />
+    <!-- Edit pencil (bottom-right) -->
+    <path
+        android:fillColor="#5B95C4"
+        android:pathData="M180,144l12,-12l4,4l-12,12h-4z" />
+</vector>

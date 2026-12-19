@@ -16,9 +16,11 @@ import app.grapheneos.setupwizard.view.activity.FinishActivity
 import app.grapheneos.setupwizard.view.activity.GesturesActivity
 import app.grapheneos.setupwizard.view.activity.LocationActivity
 import app.grapheneos.setupwizard.view.activity.MigrationActivity
+import app.grapheneos.setupwizard.view.activity.OptionalAppsActivity
 import app.grapheneos.setupwizard.view.activity.SecurityActivity
 import app.grapheneos.setupwizard.view.activity.SetupWizardActivity
 import app.grapheneos.setupwizard.view.activity.UpdaterSecurityPreviewActivity
+import app.grapheneos.setupwizard.view.activity.VibrationHapticsActivity
 import app.grapheneos.setupwizard.view.activity.WelcomeActivity
 import app.grapheneos.setupwizard.view.activity.WifiActivity
 
@@ -32,15 +34,18 @@ object SetupWizard {
         WifiActivity::class.java,
         DateTimeActivity::class.java,
         LocationActivity::class.java,
+        VibrationHapticsActivity::class.java,
         SecurityActivity::class.java,
         UpdaterSecurityPreviewActivity::class.java,
         MigrationActivity::class.java,
         GesturesActivity::class.java,
+        OptionalAppsActivity::class.java,
         FinishActivity::class.java
     )
     private val secondaryUserActivities = listOf<Class<out Activity>>(
         WelcomeActivity::class.java,
         LocationActivity::class.java,
+        VibrationHapticsActivity::class.java,
         SecurityActivity::class.java,
         MigrationActivity::class.java,
         FinishActivity::class.java
@@ -93,7 +98,10 @@ object SetupWizard {
     private fun prepareIntent(intent: Intent) {
         intent.putExtra(WizardManagerHelper.EXTRA_IS_FIRST_RUN, true) // not needed on >= Q
         intent.putExtra(WizardManagerHelper.EXTRA_IS_SETUP_FLOW, true)
-        intent.putExtra(WizardManagerHelper.EXTRA_THEME, getDefaultThemeName())
+        intent.putExtra(
+            WizardManagerHelper.EXTRA_THEME,
+            getDefaultThemeName() ?: ThemeHelper.THEME_GLIF_V4
+        )
     }
 
     @StyleRes

@@ -63,4 +63,25 @@
     <string name="oem_unlock_ack_risks">I understand the security risks of not locking my bootloader.</string>
     <string name="disable_oem_unlocking">Disable OEM unlocking</string>
     <string name="disable_oem_unlocking_desc">It\'s recommended to disable OEM unlocking to improve device security</string>
+    <string name="hi_there">Hi there</string>
+    <string name="graphiumos_name">GraphiumOS</string>
+    <string name="change_language">Change language</string>
+    <string name="continue_setup">Continue setup</string>
+    <string name="swipe_up_to_go_home">Tap Start to enter your home screen</string>
+    <string name="sound_and_vibration">Sound &amp; vibration</string>
+    <string name="sound_and_vibration_desc">Customize default haptics, vibration, and touch sounds</string>
+    <string name="haptic_feedback_title">Touch feedback</string>
+    <string name="haptic_feedback_desc">Vibrate on taps, gestures, and system controls</string>
+    <string name="vibrate_when_ringing_title">Vibrate for calls</string>
+    <string name="vibrate_when_ringing_desc">Vibrate when receiving incoming calls</string>
+    <string name="charging_vibration_title">Charging vibration</string>
+    <string name="charging_vibration_desc">Vibrate when plugged in to charge</string>
+    <string name="touch_sounds_title">Touch sounds</string>
+    <string name="touch_sounds_desc">Play subtle sounds when tapping controls</string>
+    <string name="search_languages">Search languages</string>
+    <string name="optional_apps_title">Optional apps</string>
+    <string name="optional_apps_desc">Saved in /sdcard/Download — install now or tap Skip/Delete to remove.</string>
+    <string name="delete_apps_from_downloads">Delete apps from Downloads</string>
+    <string name="apps_deleted_from_downloads">Deleted bundled APKs from /sdcard/Download</string>
+    <string name="installing_apps">Installing…</string>
 </resources>

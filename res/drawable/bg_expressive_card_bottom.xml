@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <shape android:shape="rectangle">
+            <corners
+                android:bottomLeftRadius="@dimen/graphium_card_corner_radius"
+                android:bottomRightRadius="@dimen/graphium_card_corner_radius"
+                android:topLeftRadius="@dimen/graphium_card_inner_corner_radius"
+                android:topRightRadius="@dimen/graphium_card_inner_corner_radius" />
+            <solid android:color="@color/graphium_surface_container_high" />
+        </shape>
+    </item>
+</ripple>

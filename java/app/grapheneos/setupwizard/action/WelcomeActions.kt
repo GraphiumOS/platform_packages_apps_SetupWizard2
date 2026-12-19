@@ -1,7 +1,6 @@
 package app.grapheneos.setupwizard.action
 
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Build
@@ -9,16 +8,28 @@ import android.os.PowerManager
 import android.service.oemlock.OemLockManager
 import android.telecom.TelecomManager
 import android.telephony.TelephonyManager
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.ListView
+import android.widget.TextView
 import app.grapheneos.setupwizard.APPLY_SIM_LANGUAGE_ON_ENTRY
 import app.grapheneos.setupwizard.R
 import app.grapheneos.setupwizard.appContext
 import app.grapheneos.setupwizard.data.WelcomeData
 import app.grapheneos.setupwizard.utils.DebugFlags
+import app.grapheneos.setupwizard.utils.hapticClick
+import app.grapheneos.setupwizard.utils.hapticConfirm
 import app.grapheneos.setupwizard.view.activity.OemUnlockActivity
 import com.android.internal.app.LocalePicker
 import com.android.internal.app.LocalePicker.LocaleInfo
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.setupcompat.util.SystemBarHelper
 import java.util.Locale
 
@@ -38,19 +49,73 @@ object WelcomeActions {
         SetupWizard.setStatusBarHidden(true)
         SystemBarHelper.setBackButtonVisible(context.window, false)
         if (APPLY_SIM_LANGUAGE_ON_ENTRY) applySimLocale()
+        if (SetupWizard.isPrimaryUser) BundledAppsHelper.copyToDownloadsAsync()
     }
 
     fun showLanguagePicker(activity: Activity) {
-        val adapter = constructLocaleAdapter(activity)
-        AlertDialog.Builder(activity)
-            .setTitle(R.string.choose_your_language)
-            .setAdapter(adapter) { _, which ->
-                updateLocale(
-                    adapter.getItem(which)!!.locale
-                )
+        val baseAdapter = constructLocaleAdapter(activity)
+        val allLocales = ArrayList<LocaleInfo>(baseAdapter.count)
+        for (i in 0 until baseAdapter.count) {
+            baseAdapter.getItem(i)?.let { allLocales.add(it) }
+        }
+        val filteredLocales = ArrayList<LocaleInfo>(allLocales)
+
+        val dialog = BottomSheetDialog(activity)
+        val sheetView = LayoutInflater.from(activity)
+            .inflate(R.layout.bottom_sheet_language_picker, null)
+        dialog.setContentView(sheetView)
+        dialog.window?.navigationBarColor =
+            activity.getColor(R.color.graphium_surface_container_high)
+        dialog.window
+            ?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
+            ?.setBackgroundResource(android.R.color.transparent)
+        dialog.behavior.state = BottomSheetBehavior.STATE_EXPANDED
+        dialog.behavior.skipCollapsed = true
+
+        val searchInput = sheetView.findViewById<EditText>(R.id.language_search)
+        val listView = sheetView.findViewById<ListView>(R.id.language_list)
+
+        val themedAdapter = object : ArrayAdapter<LocaleInfo>(
+            activity,
+            R.layout.item_picker_single_line,
+            android.R.id.text1,
+            filteredLocales
+        ) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val view = super.getView(position, convertView, parent)
+                view.findViewById<TextView>(android.R.id.text1).text =
+                    getItem(position)?.toString().orEmpty()
+                return view
             }
-            .setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
-            .create().show()
+        }
+        listView.adapter = themedAdapter
+
+        searchInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s?.toString()?.trim()?.lowercase(Locale.getDefault()).orEmpty()
+                filteredLocales.clear()
+                if (query.isEmpty()) {
+                    filteredLocales.addAll(allLocales)
+                } else {
+                    allLocales.filterTo(filteredLocales) { info ->
+                        info.toString().lowercase(Locale.getDefault()).contains(query) ||
+                            info.locale.displayName.lowercase(Locale.getDefault()).contains(query)
+                    }
+                }
+                themedAdapter.notifyDataSetChanged()
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        listView.setOnItemClickListener { _, view, position, _ ->
+            view.hapticConfirm()
+            val chosen = filteredLocales.getOrNull(position) ?: return@setOnItemClickListener
+            dialog.dismiss()
+            updateLocale(chosen.locale)
+        }
+
+        dialog.show()
     }
 
     private fun applySimLocale() {

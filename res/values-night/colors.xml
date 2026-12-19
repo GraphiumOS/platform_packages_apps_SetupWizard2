@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pixel-inspired Blue/Indigo Palette (Dark Mode - Default) -->
+    <color name="graphium_background">#0E0D1C</color>
+    <color name="graphium_surface">#0E0D1C</color>
+    <color name="graphium_surface_bright">#242240</color>
+    <color name="graphium_surface_container_low">#141326</color>
+    <color name="graphium_surface_container">#191830</color>
+    <color name="graphium_surface_container_high">#201F3B</color>
+    <color name="graphium_surface_container_highest">#282747</color>
+
+    <color name="graphium_primary">#5E86E5</color>
+    <color name="graphium_on_primary">#0B1A3D</color>
+    <color name="graphium_primary_container">#232A6B</color>
+    <color name="graphium_on_primary_container">#C6D6FF</color>
+
+    <color name="graphium_secondary">#8C9CD4</color>
+    <color name="graphium_on_secondary">#141C3D</color>
+    <color name="graphium_secondary_container">#262A52</color>
+    <color name="graphium_on_secondary_container">#D6DEFF</color>
+
+    <color name="graphium_text_primary">#EEF0FF</color>
+    <color name="graphium_text_secondary">#A6ACC8</color>
+    <color name="graphium_outline">#4A5078</color>
+    <color name="graphium_outline_variant">#2E3252</color>
+
+    <!-- Expressive backdrop shape strokes & accents (Dark) -->
+    <color name="graphium_backdrop_stroke_primary">#666A86E8</color>
+    <color name="graphium_backdrop_stroke_secondary">#408C9CD4</color>
+    <color name="graphium_backdrop_fill_soft">#225E86E5</color>
+    <color name="graphium_illustration_card_bg">#131224</color>
+
+    <!-- Warning / Bootloader -->
+    <color name="oem_unlocked_warning_color">#FFFFB74D</color>
+    <color name="oem_unlocked_card_bg">#241A0E</color>
+    <color name="oem_unlocked_card_stroke">#66FFB74D</color>
+</resources>

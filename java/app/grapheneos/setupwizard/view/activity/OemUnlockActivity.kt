@@ -7,6 +7,9 @@ import androidx.annotation.MainThread
 import app.grapheneos.setupwizard.R
 import app.grapheneos.setupwizard.action.OemUnlockActions
 import app.grapheneos.setupwizard.data.OemUnlockData
+import app.grapheneos.setupwizard.utils.hapticClick
+import app.grapheneos.setupwizard.utils.hapticConfirm
+import app.grapheneos.setupwizard.utils.hapticToggle
 
 class OemUnlockActivity :
     SetupWizardActivity(
@@ -39,12 +42,19 @@ class OemUnlockActivity :
         acknowledgeRisksContainer.setOnClickListener {
             acknowledgeRisks.isChecked = !acknowledgeRisks.isChecked
         }
-        acknowledgeRisks.setOnCheckedChangeListener { _, _ ->
+        acknowledgeRisks.setOnCheckedChangeListener { buttonView, isChecked ->
+            buttonView.hapticToggle(isChecked)
             if (OemUnlockData.ackTimer.value!! > 0) return@setOnCheckedChangeListener
             updateContinueButton(0)
         }
-        secondaryButton.setOnClickListener { OemUnlockActions.next(this) }
-        primaryButton.setOnClickListener { OemUnlockActions.rebootToBootloader() }
+        secondaryButton.setOnClickListener {
+            it.hapticClick()
+            OemUnlockActions.next(this)
+        }
+        primaryButton.setOnClickListener {
+            it.hapticConfirm()
+            OemUnlockActions.rebootToBootloader()
+        }
     }
 
     private fun updateContinueButton(timer: Int) {

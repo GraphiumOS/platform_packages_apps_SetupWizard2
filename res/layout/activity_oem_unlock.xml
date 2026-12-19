@@ -1,36 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <com.google.android.setupdesign.GlifLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/glif_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
     <LinearLayout
+        style="@style/SudContentFrame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:paddingTop="12dp">
 
         <LinearLayout
-            style="@style/SudContentFrame"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:background="@drawable/bg_warning_card"
+            android:orientation="vertical"
+            android:padding="20dp">
 
             <TextView
-                style="@style/TextAppearance.SudDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/oem_unlock_fullscreen_desc" />
+                android:lineSpacingExtra="3dp"
+                android:text="@string/oem_unlock_fullscreen_desc"
+                android:textColor="@color/graphium_text_primary"
+                android:textSize="14sp" />
 
             <TextView
-                style="@style/TextAppearance.SudDescription"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="10dp"
                 android:text="@string/oem_lock_url"
-                android:textColor="@color/oem_unlocked_warning_color" />
+                android:textColor="@color/oem_unlocked_warning_color"
+                android:textSize="14sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <View
@@ -40,27 +43,30 @@
 
         <LinearLayout
             android:id="@+id/acknowledge_risks_container"
-            style="@style/SudContentFrame"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/sud_items_padding_top"
-            android:background="?android:attr/selectableItemBackground"
-            android:foreground="?android:attr/selectableItemBackground"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_expressive_card"
+            android:clickable="true"
+            android:focusable="true"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:padding="18dp">
 
             <CheckBox
                 android:id="@+id/acknowledge_risks"
-                style="@style/SudCheckBox.Multiline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:buttonTint="?android:attr/textColorPrimary" />
+                android:buttonTint="@color/graphium_primary" />
 
             <TextView
-                style="@style/SudCheckBox.Multiline"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/oem_unlock_ack_risks" />
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:text="@string/oem_unlock_ack_risks"
+                android:textColor="@color/graphium_text_primary"
+                android:textSize="15sp" />
         </LinearLayout>
     </LinearLayout>
 </com.google.android.setupdesign.GlifLayout>

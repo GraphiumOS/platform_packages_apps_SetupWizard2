@@ -12,11 +12,13 @@ import androidx.annotation.LayoutRes
 import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
 import androidx.core.view.updatePadding
 import app.grapheneos.setupwizard.R
 import com.google.android.setupcompat.template.FooterBarMixin
 import com.google.android.setupcompat.template.FooterButton
 import com.google.android.setupdesign.GlifLayout
+import com.google.android.setupdesign.template.FloatingBackButtonMixin
 import com.google.android.setupdesign.R as SudR
 import com.google.android.setupdesign.util.ThemeHelper
 
@@ -61,19 +63,17 @@ abstract class SetupWizardActivity(
         activityResultLauncher = registerForActivityResult(StartActivityForResult()) { result ->
             onActivityResult(result.resultCode, result.data)
         }
-        setTheme(ThemeHelper.getSuwDefaultTheme(applicationContext))
-        ThemeHelper.trySetDynamicColor(this)
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
-        )
+        setTheme(R.style.Theme_SetupWizard)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         if (layoutResID == null) return
         // setup view
         setContentView(layoutResID)
         window.decorView.setOnApplyWindowInsetsListener { view, insets ->
+            val sysBars = insets.getInsets(WindowInsets.Type.systemBars())
+            val ime = insets.getInsets(WindowInsets.Type.ime())
             view.updatePadding(
-                top = insets.getInsets(WindowInsets.Type.systemBars()).top,
-                bottom = insets.getInsets(WindowInsets.Type.navigationBars()).bottom
+                top = sysBars.top,
+                bottom = maxOf(sysBars.bottom, ime.bottom)
             )
             insets
         }
@@ -84,6 +84,7 @@ abstract class SetupWizardActivity(
 
     private fun initBaseView() {
         val glifLayout = findViewById<GlifLayout>(R.id.glif_layout) ?: return
+        glifLayout.getMixin(FloatingBackButtonMixin::class.java)?.setVisibility(View.GONE)
         footerBarMixin = glifLayout.getMixin(FooterBarMixin::class.java)
         if (icon != null) glifLayout.icon = getDrawable(icon)
         if (header != null) glifLayout.setHeaderText(header)
